@@ -1,0 +1,42 @@
+seed: 42
+paths:
+  raw: data/raw
+  processed: data/processed
+  outputs: outputs
+
+demand:
+  per_capita_kg_yr: 1.2          # A2
+
+distance:
+  circuity_factor: 1.35          # A6 (haversine -> perkiraan jarak jalan)
+
+transport:                        # A7, A8, A12 (lihat assumptions)
+  primary:                        # plant -> DC : trailer/tronton besar, payload ~24 t
+    tariff_idr_per_ton_km: 650
+    ef_kg_co2e_per_ton_km: 0.101  # GLEC v3.2, artic 34-40t diesel, laden, WTW
+  secondary:                      # DC -> demand node : CDD, payload ~4 t
+    tariff_idr_per_ton_km: 2200
+    ef_kg_co2e_per_ton_km: 0.223  # GLEC v3.2, rigid 7.5-12t diesel, WTW
+
+warehouse_emissions:              # A13-A15
+  kwh_per_ton_throughput: 8.0
+  base_kwh_per_open_dc:           # energi dasar gedung per tahun, per tier
+    S: 20000
+    M: 35000
+    L: 60000
+  grid_ef_kg_co2_per_kwh: 0.85    # rata-rata sistem nasional (verifikasi tahunan: Ditjen Gatrik ESDM)
+
+carbon_tax_scenarios_idr_per_ton: [0, 30000, 150000, 500000, 1000000, 1500000]  # A16
+
+epsilon:
+  n_points: 15
+
+solver:
+  mip_gap: 0.005
+  time_limit_sec: 120
+
+sensitivity:                      # one-at-a-time, pada run cost-min (tau=0)
+  demand_multiplier: [0.8, 1.2]
+  tariff_multiplier: [0.7, 1.3]   # kedua leg sekaligus
+  ef_multiplier: [0.8, 1.2]       # kedua leg sekaligus
+  fixed_cost_multiplier: [0.75, 1.25]
