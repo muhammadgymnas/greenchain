@@ -52,5 +52,5 @@
   "total_demand_ton": 60055.2,
   "n_pareto_points": 15,
   "n_pareto_distinct": 4,
-  "runtime_total_s": 0.0
+  "runtime_total_s": 0.573
 }
