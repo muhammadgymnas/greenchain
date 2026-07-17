@@ -1,0 +1,56 @@
+{
+  "cost_opt": {
+    "cost_idr": 14843400750.839998,
+    "emissions_ton": 1310.8892136016002,
+    "open_dcs": [
+      "D01",
+      "D07",
+      "D08",
+      "D09",
+      "D11",
+      "D12"
+    ]
+  },
+  "emis_min": {
+    "cost_idr": 15003736533.78,
+    "emissions_ton": 1287.5479550231996,
+    "open_dcs": [
+      "D01",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12"
+    ]
+  },
+  "knee": {
+    "cost_idr": 14968170294.539995,
+    "emissions_ton": 1287.5970185735994,
+    "open_dcs": [
+      "D01",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12"
+    ],
+    "pct_cost_increase_vs_costopt": 0.8405724927485783,
+    "pct_emission_reduction_vs_costopt": 1.7768240661624195
+  },
+  "mac_at_knee_idr_per_ton": 5356710.415227346,
+  "mac_10": 12663837.149017265,
+  "mac_20": 11013915.871618105,
+  "mac_30": 8655504.970231947,
+  "mac_target_basis": "fraction of achievable frontier range (E_max - E_min)",
+  "max_achievable_reduction_pct": 1.7805668348030317,
+  "tau_star_grid": "> 1500000",
+  "tau_star_analytic": 5356710.415227374,
+  "dominant_emission_leg": "secondary_transport",
+  "dominant_emission_leg_share_pct": 34.51283488338314,
+  "total_demand_ton": 60055.2,
+  "n_pareto_points": 15,
+  "n_pareto_distinct": 4,
+  "runtime_total_s": 0.0
+}

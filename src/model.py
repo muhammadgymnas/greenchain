@@ -13,6 +13,7 @@ Unit contract (see docs/assumptions.md, E.0):
 """
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
@@ -21,6 +22,26 @@ from gurobipy import GRB
 
 VAR_LIMIT = 2000
 CONSTR_LIMIT = 2000
+
+# Every solve appends runtime & MIP gap here when a log path is set (Rule #7).
+LOG_PATH: Optional[str] = None
+_LOG_HEADER = ["tag", "status", "runtime_s", "mip_gap", "n_var", "n_constr"]
+
+
+def set_log(path: Optional[str], reset: bool = True) -> None:
+    """Point the solve logger at ``path``; ``reset`` truncates with a header."""
+    global LOG_PATH
+    LOG_PATH = path
+    if path and reset:
+        with open(path, "w", newline="") as fh:
+            csv.writer(fh).writerow(_LOG_HEADER)
+
+
+def _log_solve(tag: str, sol: dict[str, Any], nv: int, nc: int) -> None:
+    if LOG_PATH:
+        with open(LOG_PATH, "a", newline="") as fh:
+            csv.writer(fh).writerow([tag, sol["status"], sol["runtime"],
+                                     sol["mip_gap"], nv, nc])
 
 
 # --------------------------------------------------------------------------- #
@@ -93,13 +114,29 @@ class GreenModel:
         self.model.update()
         return self.model.NumVars, self.model.NumConstrs
 
-    def solve(self) -> dict[str, Any]:
-        """Optimize (with license guard) and return the solution dict."""
+    def solve(self, tag: str = "") -> dict[str, Any]:
+        """Optimize (with license guard), log the solve, and return the solution."""
         nv, nc = self.counts()
         assert nv < VAR_LIMIT, f"variables {nv} >= {VAR_LIMIT} (license guard)"
         assert nc < CONSTR_LIMIT, f"constraints {nc} >= {CONSTR_LIMIT} (license guard)"
         self.model.optimize()
-        return self.extract()
+        sol = self.extract()
+        _log_solve(tag, sol, nv, nc)
+        return sol
+
+    def emission_breakdown(self) -> dict[str, float]:
+        """Decompose emissions (kg) of the current solution by source leg."""
+        p = self.problem
+        primary = sum(p["e1"][i, j] * self.x[i, j].X for (i, j) in self.x)
+        secondary = sum(p["e2"][j, k] * self.w[j, k].X for (j, k) in self.w)
+        wh_var = sum(p["wvar"] * self.w[j, k].X for (j, k) in self.w)
+        wh_fixed = sum(p["gfix"][j] * self.y[j].X for j in self.y)
+        return {
+            "primary_transport": primary,
+            "secondary_transport": secondary,
+            "warehouse_variable": wh_var,
+            "warehouse_fixed": wh_fixed,
+        }
 
     def extract(self) -> dict[str, Any]:
         m = self.model
