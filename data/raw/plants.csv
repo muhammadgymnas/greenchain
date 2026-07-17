@@ -1,0 +1,3 @@
+plant_id,name,lat,lon,capacity_ton_yr
+P1,Plant Cikarang,-6.285,107.140,45000
+P2,Plant Rancaekek,-6.960,107.770,30000

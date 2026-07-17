@@ -1,0 +1,28 @@
+node_id,name,type,population_thousand,lat,lon
+K01,Kab. Bogor,kabupaten,5617,-6.485,106.842
+K02,Kab. Sukabumi,kabupaten,2796,-6.988,106.551
+K03,Kab. Cianjur,kabupaten,2514,-6.822,107.139
+K04,Kab. Bandung,kabupaten,3720,-7.025,107.519
+K05,Kab. Garut,kabupaten,2713,-7.214,107.906
+K06,Kab. Tasikmalaya,kabupaten,1904,-7.351,108.111
+K07,Kab. Ciamis,kabupaten,1251,-7.326,108.353
+K08,Kab. Kuningan,kabupaten,1202,-6.976,108.483
+K09,Kab. Cirebon,kabupaten,2331,-6.760,108.484
+K10,Kab. Majalengka,kabupaten,1343,-6.836,108.227
+K11,Kab. Sumedang,kabupaten,1190,-6.858,107.920
+K12,Kab. Indramayu,kabupaten,1891,-6.327,108.324
+K13,Kab. Subang,kabupaten,1681,-6.571,107.760
+K14,Kab. Purwakarta,kabupaten,1062,-6.556,107.443
+K15,Kab. Karawang,kabupaten,2468,-6.302,107.302
+K16,Kab. Bekasi,kabupaten,3265,-6.261,107.152
+K17,Kab. Bandung Barat,kabupaten,1908,-6.868,107.483
+K18,Kab. Pangandaran,kabupaten,442,-7.696,108.495
+K19,Kota Bogor,kota,1127,-6.595,106.789
+K20,Kota Sukabumi,kota,364,-6.928,106.930
+K21,Kota Bandung,kota,2526,-6.917,107.619
+K22,Kota Cirebon,kota,355,-6.732,108.552
+K23,Kota Bekasi,kota,2637,-6.238,106.975
+K24,Kota Depok,kota,2124,-6.402,106.794
+K25,Kota Cimahi,kota,630,-6.884,107.541
+K26,Kota Tasikmalaya,kota,771,-7.327,108.220
+K27,Kota Banjar,kota,214,-7.374,108.558
